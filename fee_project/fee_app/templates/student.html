@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Student</title>
+</head>
+<body>
+
+<h2>Add Student</h2>
+
+<form method="POST">
+    {% csrf_token %}
+    Name: <input type="text" name="name"><br><br>
+    USN: <input type="text" name="usn"><br><br>
+    Semester: <input type="number" name="semester"><br><br>
+    Fee Paid: <input type="checkbox" name="fee"><br><br>
+
+    <button type="submit">Add</button>
+</form>
+
+<a href="/list/">View Students</a>
+
+</body>
+</html>

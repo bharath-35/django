@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Alumni</title>
+</head>
+<body>
+
+<h2>Add Alumni</h2>
+
+<form method="POST">
+    {% csrf_token %}
+
+    Name: <input name="name"><br><br>
+
+    USN: <input name="usn"><br><br>
+
+    Passing Year: <input name="year"><br><br>
+
+    Company: <input name="company"><br><br>
+
+    <button>Add</button>
+</form>
+
+<br>
+
+<a href="/result/">Search by Passing Year</a>
+
+</body>
+</html>

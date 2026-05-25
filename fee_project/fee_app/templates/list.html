@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student List</title>
+</head>
+<body>
+
+<h2>Student List</h2>
+
+<table border="1">
+<tr>
+    <th>Name</th>
+    <th>USN</th>
+    <th>Semester</th>
+    <th>Fee Paid</th>
+</tr>
+
+{% for s in students %}
+<tr>
+    <td>{{ s.name }}</td>
+    <td>{{ s.usn }}</td>
+    <td>{{ s.semester }}</td>
+    <td>{{ s.fee_paid }}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+<br>
+
+<a href="/delete/">Delete Unpaid Students</a>
+<br><br>
+<a href="/">Add Student</a>
+
+</body>
+</html>

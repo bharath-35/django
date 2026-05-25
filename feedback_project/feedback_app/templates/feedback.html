@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Feedback</title>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<style>
+.even{background:lightgreen;}
+.odd{background:lightcoral;}
+</style>
+</head>
+
+<body>
+
+<form id="form">
+{% csrf_token %}
+<input type="text" id="name" placeholder="Name"><br>
+<textarea id="feedback" placeholder="Feedback"></textarea><br>
+<button type="submit">Submit</button>
+</form>
+
+<div id="list"></div>
+
+<script>
+$(function(){
+
+$("input,textarea").focus(function(){
+$(this).css("background","yellow");
+}).blur(function(){
+$(this).css("background","white");
+});
+
+$("#form").submit(function(e){
+e.preventDefault();
+
+$.ajax({
+url:"/submit/",
+type:"POST",
+data:{
+name:$("#name").val(),
+feedback:$("#feedback").val(),
+csrfmiddlewaretoken:$("input[name=csrfmiddlewaretoken]").val()
+},
+success:function(res){
+
+let c=$("#list").children().length;
+
+$("#list").append(
+`<div class="${c%2==0?'even':'odd'}">
+<b>${res.name}</b><br>${res.feedback}
+</div>`
+).children().last().fadeIn();
+
+}
+});
+
+});
+
+});
+</script>
+
+</body>
+</html>

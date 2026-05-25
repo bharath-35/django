@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Faculty</title>
+</head>
+<body>
+
+<h2>Add Faculty</h2>
+
+<form method="POST">
+    {% csrf_token %}
+
+    ID: <input name="fid"><br><br>
+
+    Title: <input name="title"><br><br>
+
+    Name: <input name="name"><br><br>
+
+    Branch: <input name="branch"><br><br>
+
+    <button>Add</button>
+</form>
+
+<br>
+
+<a href="/list/">View CSE Professors</a>
+
+</body>
+</html>

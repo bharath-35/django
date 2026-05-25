@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Faculty List</title>
+</head>
+<body>
+
+<h2>CSE Professors</h2>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Title</th>
+        <th>Name</th>
+        <th>Branch</th>
+    </tr>
+
+    {% for f in faculty %}
+    <tr>
+        <td>{{ f.fid }}</td>
+        <td>{{ f.title }}</td>
+        <td>{{ f.name }}</td>
+        <td>{{ f.branch }}</td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+<br>
+
+<a href="/">Add New Faculty</a>
+
+</body>
+</html>

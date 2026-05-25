@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Employee</title>
+</head>
+<body>
+
+<h2>Add Employee</h2>
+
+<form method="POST">
+    {% csrf_token %}
+
+    Name: <input name="name"><br><br>
+
+    Email: <input name="email"><br><br>
+
+    Phone: <input name="phone"><br><br>
+
+    Date of Hiring: <input type="date" name="date"><br><br>
+
+    Job Title: <input name="job"><br><br>
+
+    Salary: <input name="salary"><br><br>
+
+    <button>Add</button>
+</form>
+
+<br>
+
+<a href="/list/">View Employees (Salary > 50000)</a>
+
+</body>
+</html>

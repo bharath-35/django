@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Amazon Students</title>
+</head>
+<body>
+
+<h2>Students Placed in Amazon</h2>
+
+<table border="1">
+    <tr>
+        <th>USN</th>
+        <th>Name</th>
+        <th>Company</th>
+    </tr>
+
+    {% for s in students %}
+    <tr>
+        <td>{{ s.usn }}</td>
+        <td>{{ s.name }}</td>
+        <td>{{ s.company }}</td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+<br>
+
+<a href="/">Add New Student</a>
+
+</body>
+</html>

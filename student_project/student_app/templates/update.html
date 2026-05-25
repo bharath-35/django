@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Update Grade</title>
+</head>
+<body>
+
+<h2>Update Student Grade</h2>
+
+<form method="POST">
+    {% csrf_token %}
+    Enter Name: <input name="name"><br><br>
+    New Grade: <input name="grade"><br><br>
+    <button>Update</button>
+</form>
+
+<p>{{ message }}</p>
+
+<h3>Updated Result</h3>
+
+<table border="1">
+    <tr>
+        <th>Name</th>
+        <th>USN</th>
+        <th>Department</th>
+        <th>Grade</th>
+    </tr>
+
+    {% for s in students %}
+    <tr>
+        <td>{{ s.name }}</td>
+        <td>{{ s.usn }}</td>
+        <td>{{ s.department }}</td>
+        <td>{{ s.grade }}</td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+<br>
+<a href="/">Add New Student</a>
+
+</body>
+</html>

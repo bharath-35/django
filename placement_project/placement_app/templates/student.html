@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Student</title>
+</head>
+<body>
+
+<h2>Add Student Placement</h2>
+
+<form method="POST">
+    {% csrf_token %}
+
+    USN: <input name="usn"><br><br>
+
+    Name: <input name="name"><br><br>
+
+    Company Name: <input name="company"><br><br>
+
+    <button>Add</button>
+</form>
+
+<br>
+
+<a href="/amazon/">View Amazon Placed Students</a>
+
+</body>
+</html>

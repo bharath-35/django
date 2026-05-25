@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Student</title>
+</head>
+<body>
+
+<h2>Add Student</h2>
+
+<form method="POST">
+    {% csrf_token %}
+
+    Usn: <input name="usn"><br><br>
+
+    Name: <input name="name"><br><br>
+
+    Subject: <input name="subject"><br><br>
+
+    Grade: <input name="grade"><br><br>
+
+    <button>Save</button>
+</form>
+
+<a href="/o-grade/">View O Grade Students</a>
+
+</body>
+</html>
